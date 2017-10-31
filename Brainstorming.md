@@ -1,0 +1,2 @@
+# Brainstorming
+* Generic types support?
