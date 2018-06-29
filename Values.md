@@ -15,3 +15,29 @@ The [JavaValueTests](../blob/master/org.nibiru.model.core/src/test/java/org/nibi
 The [DynamicValue](../blob/master/org.nibiru.model.core/src/main/java/org/nibiru/model/core/impl/dynamic/DynamicValue.java) is a Map based complex value that allows storing generic data using a dynamic type.
 
 The [DynamicValueTests](../blob/master/org.nibiru.model.core/src/test/java/org/nibiru/model/core/impl/dynamic/DynamicValueTests.java) shows some examples of how to use dynamic types and values.
+## Examples
+You can also look at [unit tests](../blob/master/org.nibiru.model.core/src/test/java/org/nibiru/model/core/impl/) for more detailed exmaples.
+### Java
+#### Simple value
+```
+Value<String> value = JavaValue.of("Hi!");
+assertEquals("Hi!", value.get());
+
+value.set("Bye!");
+assertEquals("Bye!", value.get());
+
+value = JavaValue.of(JavaType.STRING);
+assertNull(value.get());
+
+value.set("Not null");
+assertEquals("Not null", value.get());
+```
+#### Complex value
+```
+ComplexValue<Person> personValue = JavaComplexValue.of(new Person());
+
+Person person = personValue.get();
+
+person.setName("a");
+assertEquals("a", personValue.get(Person.NAME).get());
+```
