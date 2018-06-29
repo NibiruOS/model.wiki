@@ -16,7 +16,7 @@ The [DynamicValue](../blob/master/org.nibiru.model.core/src/main/java/org/nibiru
 
 The [DynamicValueTests](../blob/master/org.nibiru.model.core/src/test/java/org/nibiru/model/core/impl/dynamic/DynamicValueTests.java) shows some examples of how to use dynamic types and values.
 ## Examples
-You can also look at [unit tests](../blob/master/org.nibiru.model.core/src/test/java/org/nibiru/model/core/impl/) for more detailed exmaples.
+You can also look at [unit tests](../blob/master/org.nibiru.model.core/src/test/java/org/nibiru/model/core/impl/) for more detailed examples.
 ### Java
 #### Simple value
 ```
@@ -31,6 +31,14 @@ assertNull(value.get());
 
 value.set("Not null");
 assertEquals("Not null", value.get());
+```
+You can listen for changes:
+```
+Value<String> value = JavaValue.of("Hi!");
+value.addObserver(() ->
+        assertEquals("Bye!", value.get())
+);
+value.set("Bye!");
 ```
 #### Complex value
 ```
