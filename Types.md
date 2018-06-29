@@ -15,7 +15,7 @@ The [DynamicType](../blob/master/org.nibiru.model.core/src/main/java/org/nibiru/
 You could extend any type implementation to add metadata. For example, you could use it for building a CRUD engine, adding metadata for validation, labels, etc.
 
 ## Examples
-You can also look at [unit tests](../blob/master/org.nibiru.model.core/src/test/java/org/nibiru/model/core/impl/) for more detailed exmaples.
+You can also look at [unit tests](../blob/master/org.nibiru.model.core/src/test/java/org/nibiru/model/core/impl/) for more detailed examples.
 ### Java
 #### Simple type
 Using `JavaType.of()`:
