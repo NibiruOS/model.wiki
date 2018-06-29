@@ -13,3 +13,60 @@ The [DynamicType](../blob/master/org.nibiru.model.core/src/main/java/org/nibiru/
 
 ### Subclassing
 You could extend any type implementation to add metadata. For example, you could use it for building a CRUD engine, adding metadata for validation, labels, etc.
+
+## Examples
+You can also look at [unit tests](../blob/master/org.nibiru.model.core/src/test/java/org/nibiru/model/core/impl/) for more detailed exmaples.
+### Java
+#### Simple type
+Using `JavaType.of()`:
+```
+Type<String> stringType = JavaType.of(String.class);
+assertEquals("java.lang.String", stringType.getName());
+assertEquals("java.lang", stringType.getNamespace());
+assertEquals(String.class, stringType.cast());
+```
+Or using constants:
+```
+assertEquals("java.lang.String", JavaType.STRING.getName());
+assertEquals("java.lang", JavaType.STRING.getNamespace());
+assertEquals(String.class, JavaType.STRING.cast());
+```
+There are helper methods for `Iterable` and `List` :
+```
+Type<Iterable<String>> type = JavaType.ofIterable(String.class);
+assertEquals("java.lang.Iterable", type.getName());
+assertEquals("java.lang", type.getNamespace());
+assertEquals(Iterable.class, type.cast());
+```
+```
+Type<List<String>> type = JavaType.ofList(String.class);
+assertEquals("java.util.List", type.getName());
+assertEquals("java.util", type.getNamespace());
+assertEquals(List.class, type.cast());
+```
+To avoid Java generic types limitations, you can create unchecked types:
+```
+Type<List<Iterable<Set<Reference<Date>>>>> type = JavaType.ofUnchecked(List.class);
+assertEquals("java.util.List", type.getName());
+assertEquals("java.util", type.getNamespace());
+assertEquals(List.class, type.cast());
+```
+but this should be handled carefully, since you could create an inconsistent type:
+```
+Type<List<Iterable<Set<Reference<Date>>>>> type = JavaType.ofUnchecked(Integer.class);
+assertEquals(List.class, type.cast()); // ERROR! the casted type is Integer!
+```
+
+
+#### Complex type
+```
+ComplexType<Person> type = JavaComplexType.of(Person.class);
+
+assertEquals("org.nibiru.model.core.impl.java.Person", type.getName());
+assertEquals("org.nibiru.model.core.impl.java", type.getNamespace());
+assertEquals(Person.class, type.cast());
+
+Property<Person, String> nameProperty = type.getProperty("name");
+assertEquals("java.lang.String", nameProperty.getType().getName());
+assertEquals("java.lang", nameProperty.getType().getNamespace());
+```
