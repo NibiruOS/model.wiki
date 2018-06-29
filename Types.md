@@ -46,14 +46,16 @@ assertEquals(List.class, type.cast());
 ```
 To avoid Java generic types limitations, you can create unchecked types:
 ```
-Type<List<Iterable<Set<Reference<Date>>>>> type = JavaType.ofUnchecked(List.class);
+Type<List<Iterable<Set<Reference<Date>>>>> type
+    = JavaType.ofUnchecked(List.class);
 assertEquals("java.util.List", type.getName());
 assertEquals("java.util", type.getNamespace());
 assertEquals(List.class, type.cast());
 ```
 but this should be handled carefully, since you could create an inconsistent type:
 ```
-Type<List<Iterable<Set<Reference<Date>>>>> type = JavaType.ofUnchecked(Integer.class);
+Type<List<Iterable<Set<Reference<Date>>>>> type
+    = JavaType.ofUnchecked(Integer.class);
 assertEquals(List.class, type.cast()); // ERROR! the casted type is Integer!
 ```
 
